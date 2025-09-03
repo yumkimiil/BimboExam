@@ -1,0 +1,38 @@
+<form [formGroup]="citaForm" (ngSubmit)="onGuardar()">
+    <div class="mb-3">
+        <label for="nombre" class="form-label">{{ 'citas.form.nameLabel' | transloco }}</label>
+        <select id="nombre" class="form-select" formControlName="nombre">
+            <option selected>{{ 'citas.form.selectDefaultOption' | transloco }}</option>
+            <option *ngFor="let item of users$ |async" [value]="item.name">{{item.name}}</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="lugar" class="form-label">{{ 'citas.form.locationLabel' | transloco }}</label>
+        <input type="text" id="lugar" class="form-control" formControlName="lugar">
+    </div>
+
+    <div class="mb-3">
+        <label for="fecha" class="form-label">{{ 'citas.form.dateTimeLabel' | transloco }}</label>
+        <input type="datetime-local" id="fecha" class="form-control" formControlName="fecha">
+    </div>
+
+    <div class="mb-3">
+        <label for="fotoUrl" class="form-label">{{ 'citas.form.photoUrlLabel' | transloco }}</label>
+        <input type="text" id="fotoUrl" class="form-control" formControlName="fotoUrl">
+        <span class="form-text">{{ 'citas.form.photoUrlHelpText' | transloco }}</span>
+    </div>
+
+    <div class="mb-3">
+        <label for="descripcion" class="form-label">{{ 'citas.form.descriptionLabel' | transloco }}</label>
+        <textarea id="descripcion" class="form-control" formControlName="descripcion" rows="3"></textarea>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-secondary" (click)="cerrar.emit()">{{ 'citas.form.cancelButton' | transloco
+            }}</button>
+        <button type="submit" class="btn btn-primary" [disabled]="citaForm.invalid">
+            {{ (cita ? 'citas.form.updateButton' : 'citas.form.createButton') | transloco }}
+        </button>
+    </div>
+</form>

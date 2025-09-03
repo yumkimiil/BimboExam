@@ -1,0 +1,21 @@
+<div class="card h-100 shadow-sm card-hover">
+    <img [src]="cita.fotoUrl" class="card-img-top" [alt]="cita.nombre">
+    <div class="card-body">
+        <h5 class="card-title">{{ cita.nombre }}</h5>
+        <p class="card-text text-muted">
+            <i class="bi bi-calendar-event"></i> {{ cita.fecha }}
+        </p>
+        <p class="card-text">
+            <i class="bi bi-geo-alt-fill"></i> {{ cita.lugar }}
+        </p>
+    </div>
+    <div class="card-footer bg-transparent border-0 d-flex justify-content-end gap-2 pb-3">
+        <div class="card-footer ...">
+            <button class="btn btn-outline-primary btn-sm" (click)="ver.emit()">{{ 'citas.card.viewInfoButton' | transloco }}</button>
+
+            <button *ngIf="authService.hasRole('manager')" class="btn btn-primary btn-sm" (click)="editar.emit()">
+                {{ 'citas.card.editButton' | transloco }}
+            </button>
+        </div>
+    </div>
+</div>

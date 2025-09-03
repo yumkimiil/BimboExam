@@ -1,0 +1,6 @@
+<div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let cita of citas">
+        <app-cita-card [cita]="cita" (ver)="verDetalles.emit(cita)" (editar)="editarCita.emit(cita)">
+        </app-cita-card>
+    </div>
+</div>

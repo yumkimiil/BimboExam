@@ -1,0 +1,31 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">{{ 'login.title' | transloco }}</h3>
+                    <form (ngSubmit)="onSubmit()">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">{{ 'login.usernameLabel' | transloco }}</label>
+                            <input type="text" id="username" class="form-control" [(ngModel)]="username" name="username"
+                                required>
+                            
+                            <label for="password" class="form-label">{{ 'login.passwordLabel' | transloco }}</label>
+                            <input type="password" id="password" class="form-control" [(ngModel)]="password" name="password"
+                                required>
+
+                            <div class="form-text">{{ 'login.helpText' | transloco }}</div>
+                        </div>
+                        <div *ngIf="error" class="alert alert-danger mt-3">
+                            {{ error | transloco }}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">{{ 'login.submitButton' | transloco }}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

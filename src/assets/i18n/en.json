@@ -1,0 +1,111 @@
+{
+    "login": {
+        "title": "Sign In",
+        "usernameLabel": "Username",
+        "passwordLabel": "Password",
+        "helpText": "Use 'Ana Gerente(jLopez)' or 'Luis Coordinador(dRodriguez)'.",
+        "submitButton": "Sign In",
+        "errors": {
+            "invalidCredentials": "Invalid username or password."
+        }
+    },
+    "userService": {
+        "errors": {
+            "usernameExists": "The username '{{value}}' already exists.",
+            "phoneExists": "The phone number '{{value}}' is already registered.",
+            "userNotFound": "User not found for update."
+        }
+    },
+    "citas": {
+        "listaTitulo": "My Appointments",
+        "botonNuevaCita": "New Appointment",
+        "botonBorrarTodas": "Delete All Appointments",
+        "modalEditarTitulo": "Edit Appointment",
+        "modalCrearTitulo": "Create New Appointment",
+        "modalBotonCerrar": "Close",
+        "modalDetallesTitulo": "Appointment Details with",
+        "modalDetallesNombre": "Name:",
+        "modalDetallesFecha": "Date and Time:",
+        "modalDetallesFechaConector": "at",
+        "modalDetallesLugar": "Location:",
+        "modalDetallesDescripcion": "Description:",
+        "modalDetallesSinDescripcion": "No description.",
+        "modalDetallesEstado": "Status:",
+        "card": {
+            "viewInfoButton": "View Info",
+            "editButton": "Edit"
+        },
+        "form": {
+            "nameLabel": "Name",
+            "selectDefaultOption": "Open this select menu",
+            "locationLabel": "Meeting Place",
+            "dateTimeLabel": "Date and Time",
+            "photoUrlLabel": "Photo URL",
+            "photoUrlHelpText": "I recommend you use the following page (https://picsum.photos/200/300)",
+            "descriptionLabel": "Description",
+            "cancelButton": "Cancel",
+            "updateButton": "Update Appointment",
+            "createButton": "Create Appointment"
+        },
+        "list": {
+            "pageTitle": "My Appointments",
+            "newAppointmentButton": "New Appointment",
+            "deleteAllButton": "Delete All Appointments"
+        },
+        "modal": {
+            "editTitle": "Edit Appointment",
+            "createTitle": "Create New Appointment",
+            "detailsTitle": "Appointment Details with {{name}}",
+            "detailsNameLabel": "Name:",
+            "detailsDateTimeLabel": "Date and Time:",
+            "detailsTimeConnector": "at",
+            "detailsLocationLabel": "Location:",
+            "detailsDescriptionLabel": "Description:",
+            "detailsNoDescription": "No description.",
+            "detailsStatusLabel": "Status:",
+            "closeButton": "Close"
+        }
+    },
+    "dashboard": {
+        "appointmentsTab": "Appointments",
+        "directoryTab": "Directory"
+    },
+    "users": {
+        "form": {
+            "fullNameLabel": "Full Name",
+            "usernameLabel": "Username",
+            "emailLabel": "Email",
+            "phoneLabel": "Phone (10 digits)",
+            "phoneError": "Phone must be 10 characters long.",
+            "streetLabel": "Street",
+            "cityLabel": "City",
+            "cancelButton": "Cancel",
+            "updateButton": "Update User",
+            "createButton": "Create User"
+        },
+        "list": {
+            "pageTitle": "User Directory",
+            "searchPlaceholder": "Search...",
+            "createUserButton": "Create User",
+            "editButton": "Edit",
+            "deleteButton": "Delete"
+        },
+        "modals": {
+            "editTitle": "Edit User",
+            "createTitle": "Create User",
+            "errorTitle": "Validation Error",
+            "deleteTitle": "Confirm Deletion",
+            "deleteBody": "Are you sure you want to permanently delete",
+            "deleteWarning": "This action cannot be undone.",
+            "deleteConfirmButton": "Confirm Deletion",
+            "closeButton": "Close"
+        }
+    },
+    "shared": {
+        "navbar": {
+            "brand": "Appointment App",
+            "greeting": "Hello",
+            "logoutButton": "Logout"
+        }
+    }
+}

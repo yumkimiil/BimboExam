@@ -1,0 +1,104 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>{{ 'users.list.pageTitle' | transloco }}</h1>
+    <div class="d-flex align-items-center gap-2">
+      <input type="text" class="form-control" [placeholder]="'users.list.searchPlaceholder' | transloco"
+        [formControl]="searchControl">
+    </div>
+
+    <button *ngIf="authService.currentUserValue" class="btn btn-primary" (click)="openUserModal(null)">
+      <i class="bi bi-plus-lg"></i> {{ 'users.list.createUserButton' | transloco }}
+    </button>
+  </div>
+
+  <!-- Lista de Usuarios -->
+  <div class="row g-4" *ngIf="{ users: filteredUsers$ | async, featured: featuredIds$ | async } as data">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let user of data.users">
+      <div class="card h-100" [class.border-warning]="data.featured?.has(user.id)">
+        <div class="card-body">
+          <h5 class="card-title">{{ user.name }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{ user.company.name }}</h6>
+          <p class="card-text">
+            <i class="bi bi-envelope"></i> {{ user.email }}<br>
+            <i class="bi bi-geo-alt"></i> {{ user.address.city }}
+          </p>
+        </div>
+        <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center pb-3">
+          <div>
+            <ng-container *ngIf="authService.hasRole('manager')">
+              <button class="btn btn-sm btn-outline-secondary me-2" (click)="openUserModal(user)">{{
+                'users.list.editButton' | transloco }}</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="openDeleteModal(user)">{{ 'users.list.deleteButton'
+                | transloco }}</button>
+            </ng-container>
+          </div>
+          <button class="btn btn-link text-warning" (click)="userService.toggleFeatured(user.id)">
+            <i class="bi" [class.bi-star-fill]="data.featured?.has(user.id)"
+              [class.bi-star]="!data.featured?.has(user.id)"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para Crear/Editar -->
+<div class="modal fade" id="userModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ (selectedUser ? 'users.modals.editTitle' : 'users.modals.createTitle') | transloco }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"
+          [attr.aria-label]="'users.modals.closeButton' | transloco"></button>
+      </div>
+      <div class="modal-body">
+        <app-user-form [user]="selectedUser" (save)="onSaveUser($event)" (cancel)="userModal.hide()">
+        </app-user-form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Error -->
+<div class="modal fade" id="errorModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">{{ 'users.modals.errorTitle' | transloco }}</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+          [attr.aria-label]="'users.modals.closeButton' | transloco"></button>
+      </div>
+      <div class="modal-body">
+        <p>{{ errorMessage | transloco }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ 'users.modals.closeButton' |
+          transloco }}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Confirmación de Eliminación -->
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ 'users.modals.deleteTitle' | transloco }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"
+          [attr.aria-label]="'users.modals.closeButton' | transloco"></button>
+      </div>
+      <div class="modal-body">
+        <p>{{ 'users.modals.deleteBody' | transloco }} <strong>{{ userToDelete?.name }}</strong>?</p>
+        <p class="text-danger">{{ 'users.modals.deleteWarning' | transloco }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ 'users.form.cancelButton' | transloco
+          }}</button>
+        <button type="button" class="btn btn-danger" (click)="confirmDelete()">{{ 'users.modals.deleteConfirmButton' |
+          transloco }}</button>
+      </div>
+    </div>
+  </div>
+</div>

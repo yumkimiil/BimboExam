@@ -1,0 +1,111 @@
+{
+    "login": {
+        "title": "Iniciar Sesión",
+        "usernameLabel": "Nombre de Usuario",
+        "passwordLabel": "Contraseña",
+        "helpText": "Usa 'Ana Gerente(jLopez)' o 'Luis Coordinador(dRodriguez)'.",
+        "submitButton": "Entrar",
+        "errors": {
+            "invalidCredentials": "Nombre de usuario o contraseña incorrectos."
+        }
+    },
+    "userService": {
+        "errors": {
+            "usernameExists": "El nombre de usuario '{{value}}' ya existe.",
+            "phoneExists": "El teléfono '{{value}}' ya está registrado.",
+            "userNotFound": "Usuario no encontrado para actualizar."
+        }
+    },
+    "citas": {
+        "listaTitulo": "Mis Citas",
+        "botonNuevaCita": "Nueva Cita",
+        "botonBorrarTodas": "Borrar Todas las Citas",
+        "modalEditarTitulo": "Editar Cita",
+        "modalCrearTitulo": "Crear Nueva Cita",
+        "modalBotonCerrar": "Cerrar",
+        "modalDetallesTitulo": "Detalles de la Cita con",
+        "modalDetallesNombre": "Nombre:",
+        "modalDetallesFecha": "Fecha y Hora:",
+        "modalDetallesFechaConector": "a las",
+        "modalDetallesLugar": "Lugar:",
+        "modalDetallesDescripcion": "Descripción:",
+        "modalDetallesSinDescripcion": "Sin descripción.",
+        "modalDetallesEstado": "Estado:",
+        "card": {
+            "viewInfoButton": "Ver Info",
+            "editButton": "Editar"
+        },
+        "form": {
+            "nameLabel": "Nombre",
+            "selectDefaultOption": "Abre este menú de selección",
+            "locationLabel": "Lugar del encuentro",
+            "dateTimeLabel": "Fecha y Hora",
+            "photoUrlLabel": "URL de la Foto",
+            "photoUrlHelpText": "Te recomiendo que uses de la siguiente pagina (https://picsum.photos/200/300)",
+            "descriptionLabel": "Descripción",
+            "cancelButton": "Cancelar",
+            "updateButton": "Actualizar Cita",
+            "createButton": "Crear Cita"
+        },
+        "list": {
+            "pageTitle": "Mis Citas",
+            "newAppointmentButton": "Nueva Cita",
+            "deleteAllButton": "Borrar Todas las Citas"
+        },
+        "modal": {
+            "editTitle": "Editar Cita",
+            "createTitle": "Crear Nueva Cita",
+            "detailsTitle": "Detalles de la Cita con {{name}}",
+            "detailsNameLabel": "Nombre:",
+            "detailsDateTimeLabel": "Fecha y Hora:",
+            "detailsTimeConnector": "a las",
+            "detailsLocationLabel": "Lugar:",
+            "detailsDescriptionLabel": "Descripción:",
+            "detailsNoDescription": "Sin descripción.",
+            "detailsStatusLabel": "Estado:",
+            "closeButton": "Cerrar"
+        }
+    },
+    "dashboard": {
+        "appointmentsTab": "Citas",
+        "directoryTab": "Directorio"
+    },
+    "users": {
+        "form": {
+            "fullNameLabel": "Nombre Completo",
+            "usernameLabel": "Nombre de usuario",
+            "emailLabel": "Email",
+            "phoneLabel": "Teléfono (10 dígitos)",
+            "phoneError": "El teléfono debe tener 10 caracteres.",
+            "streetLabel": "Calle",
+            "cityLabel": "Ciudad",
+            "cancelButton": "Cancelar",
+            "updateButton": "Actualizar Usuario",
+            "createButton": "Crear Usuario"
+        },
+        "list": {
+            "pageTitle": "Directorio de Usuarios",
+            "searchPlaceholder": "Buscar...",
+            "createUserButton": "Crear Usuario",
+            "editButton": "Editar",
+            "deleteButton": "Eliminar"
+        },
+        "modals": {
+            "editTitle": "Editar Usuario",
+            "createTitle": "Crear Usuario",
+            "errorTitle": "Error de Validación",
+            "deleteTitle": "Confirmar Eliminación",
+            "deleteBody": "¿Estás seguro de que deseas eliminar permanentemente a",
+            "deleteWarning": "Esta acción no se puede deshacer.",
+            "deleteConfirmButton": "Confirmar Eliminación",
+            "closeButton": "Cerrar"
+        }
+    },
+    "shared": {
+        "navbar": {
+            "brand": "App de Citas",
+            "greeting": "Hola",
+            "logoutButton": "Cerrar Sesión"
+        }
+    }
+}

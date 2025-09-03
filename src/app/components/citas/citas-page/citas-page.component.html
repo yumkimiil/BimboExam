@@ -1,0 +1,85 @@
+<div class="container mt-5">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h1>{{ 'citas.listaTitulo' | transloco }}</h1>
+        </div>
+        <div class="col-md-6 d-flex gap-2 justify-content-md-end">
+
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#citaModal"
+                (click)="abrirModalParaCrear()">
+                <i class="bi bi-plus-lg"></i> {{ 'citas.botonNuevaCita' | transloco }}
+            </button>
+            <button *ngIf="authService.hasRole('manager')" class="btn btn-danger">
+                {{ 'citas.botonBorrarTodas' | transloco }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Lista de Citas -->
+    <app-cita-list [citas]="citas" (editarCita)="abrirModalParaEditar($event)" (verDetalles)="verInfo($event)">
+    </app-cita-list>
+</div>
+
+
+<!-- Modal de Bootstrap para el Formulario -->
+<div class="modal fade" id="citaModal" tabindex="-1" aria-labelledby="citaModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="citaModalLabel">
+                    {{ (citaSeleccionada ? 'citas.modalEditarTitulo' : 'citas.modalCrearTitulo') | transloco }}
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                    [attr.aria-label]="'citas.modalBotonCerrar' | transloco"></button>
+            </div>
+            <div class="modal-body">
+                <app-cita-form [cita]="citaSeleccionada" (guardar)="onGuardarCita($event)" (cerrar)="cerrarModal()">
+                </app-cita-form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="infoCitaModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h5 class="modal-title">{{ 'citas.modalDetallesTitulo' | transloco }} {{ citaParaVer?.nombre }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                    [attr.aria-label]="'citas.modalBotonCerrar' | transloco"></button>
+            </div>
+            <div class="modal-body">
+                <div *ngIf="citaParaVer">
+                    <p>
+                        <strong><i class="bi bi-person-fill"></i> {{ 'citas.modalDetallesNombre' | transloco }}</strong><br>
+                        {{ citaParaVer.nombre }}
+                    </p>
+                    <p>
+                        <strong><i class="bi bi-calendar-event"></i> {{ 'citas.modalDetallesFecha' | transloco }}</strong><br>
+                        {{ citaParaVer.fecha | date: 'fullDate' }} {{ 'citas.modalDetallesFechaConector' | transloco }} {{ citaParaVer.fecha | date: 'shortTime' }}
+                    </p>
+                    <p>
+                        <strong><i class="bi bi-geo-alt-fill"></i> {{ 'citas.modalDetallesLugar' | transloco }}</strong><br>
+                        {{ citaParaVer.lugar }}
+                    </p>
+                    <p>
+                        <strong><i class="bi bi-card-text"></i> {{ 'citas.modalDetallesDescripcion' | transloco }}</strong><br>
+                        {{ citaParaVer.descripcion || ('citas.modalDetallesSinDescripcion' | transloco) }}
+                    </p>
+                    <p>
+                        <strong><i class="bi bi-check-circle-fill"></i> {{ 'citas.modalDetallesEstado' | transloco }}</strong><br>
+                        <span class="badge" [class.bg-success]="citaParaVer.estado === 'Confirmada'"
+                            [class.bg-warning]="citaParaVer.estado === 'Pendiente'"
+                            [class.bg-danger]="citaParaVer.estado === 'Cancelada'">
+                            {{ citaParaVer.estado }}
+                        </span>
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{{ 'citas.modalBotonCerrar' | transloco }}</button>
+            </div>
+        </div>
+    </div>
+</div>

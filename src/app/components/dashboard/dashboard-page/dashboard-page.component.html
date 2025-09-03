@@ -1,0 +1,28 @@
+<div class="container mt-4">
+    <!-- Nav tabs -->
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="citas-tab" data-bs-toggle="tab" data-bs-target="#citas" type="button"
+                role="tab" aria-controls="citas" aria-selected="true">
+                {{ 'dashboard.appointmentsTab' | transloco }}
+            </button>
+        </li>
+        <li *ngIf="authService.hasRole('manager')" class="nav-item" role="presentation">
+            <button class="nav-link" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button"
+                role="tab" aria-controls="users" aria-selected="false">
+                {{ 'dashboard.directoryTab' | transloco }}
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab panes -->
+    <div class="tab-content pt-4">
+        <div class="tab-pane active" id="citas" role="tabpanel" aria-labelledby="citas-tab">
+            <app-citas-page></app-citas-page>
+        </div>
+
+        <div class="tab-pane" id="users" role="tabpanel" aria-labelledby="users-tab">
+            <app-users-page></app-users-page>
+        </div>
+    </div>
+</div>
